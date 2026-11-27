@@ -90,6 +90,12 @@
       return toUser(profile);
     }
 
+    async function callRpc(name, args) {
+      const { data, error } = await client.rpc(name, args);
+      if (error) throw new ApiError(error.message, { status: error.status || 0, code: error.code || 'rpc_error' });
+      return data;
+    }
+
     async function callFunction(name, body, fallback) {
       const { data, error } = await client.functions.invoke(name, { body });
       if (error) throw toApiError(error, fallback);
@@ -184,9 +190,19 @@
         return currentUser();
       },
 
-      createCheckout: payload => callFunction('checkout', payload, 'O pagamento online ainda não está disponível.'),
+      /* Até a integração com o Mercado Pago (fase 5), o checkout é simulado no banco e só o
+         superadministrador consegue concluí-lo. A volta do "pagamento" usa o mesmo retorno do real. */
+      async createCheckout({ items, customer }) {
+        const result = await callRpc('simulate_checkout', { items, customer });
+        const returnUrl = `${siteUrl()}?pedido=${result.order.id}&t=${result.order.token}`;
+        return { order: result.order, payment: { provider: result.payment.provider, redirect_url: returnUrl } };
+      },
 
-      getOrder: (id, token) => callFunction('order-status', { id, token }, 'Não foi possível consultar o pedido.')
+      async getOrder(id, token) {
+        const result = await callRpc('get_order_status', { order_id: id, token });
+        if (!result) throw new ApiError('Pedido não encontrado.', { code: 'not_found' });
+        return result;
+      }
     };
   };
 })();
