@@ -18,13 +18,24 @@
     catch (e) { S.persist = false; S.emit('persist-fail'); }
   }, 400);
 
+  async function loadRemote() {
+    let admin = await FV.remote.currentAdmin();
+    if (!admin || admin.denied) admin = await FV.login({ denied: admin && admin.email });
+    S.remote = admin;
+    S.persist = false;
+    S.data = await FV.remote.loadSnapshot(admin);
+    S.reindex();
+  }
+
   S.load = async () => {
+    if (FV.remote.enabled) return loadRemote();
     try { const d = await Promise.race([kv('readonly', (st) => st.get(KEY)), new Promise((r) => setTimeout(() => r(null), 2500))]); if (d && d.version === 3) S.data = d; }
     catch (e) { S.persist = false; }
     if (!S.data) { S.data = FV.seed(); save(); }
     S.reindex(); S.expire(true);
   };
-  S.reset = () => { S.data = FV.seed(); S.reindex(); S.expire(true); save(); S.emit('reset'); };
+  S.reset = () => {
+    if (S.remote) return; S.data = FV.seed(); S.reindex(); S.expire(true); save(); S.emit('reset'); };
   S.on = (fn) => { S.listeners.add(fn); return () => S.listeners.delete(fn); };
   S.emit = (what) => { for (const fn of S.listeners) fn(what); };
   const commit = (what) => { S.reindex(); save(); S.emit(what); };
@@ -195,6 +206,7 @@
   };
   // Expiração de reservas: Pix/cartão após N min, boleto após 3 dias
   S.expire = (quiet) => {
+    if (S.remote) return 0; // no modo real, a expiração de reservas é feita pelo servidor
     const now = Date.now(), mins = S.data.settings.reserveMin; let n = 0;
     for (const o of S.data.orders) if (o.fin === 'aguardando') {
       const lim = o.method === 'boleto' ? 3 * U.DAY : mins * 60e3;

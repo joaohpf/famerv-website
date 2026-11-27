@@ -554,3 +554,11 @@ details.paste summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
 :root[data-motion=off] *, :root[data-motion=off] *::before, :root[data-motion=off] *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 @media print { .sb, .top, .toasts { display: none !important; } .app { display: block; } }
+
+/* ---------- entrada da equipe (modo Supabase) ---------- */
+.login { position: fixed; inset: 0; z-index: 110; display: grid; place-items: center; background: var(--bg); padding: 24px; }
+.login-card { width: min(380px, 100%); display: grid; gap: 14px; padding: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow-pop); }
+.login-card h1 { margin: 0; font-family: var(--f-display); font-size: 24px; }
+.login-sub { margin: -8px 0 4px; color: var(--muted); }
+.login-err { margin: 0; min-height: 18px; font-size: 13px; color: var(--bad); }
+.remote-bar { position: fixed; right: 16px; bottom: 16px; z-index: 90; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); font-size: 12.5px; color: var(--ink-2); }

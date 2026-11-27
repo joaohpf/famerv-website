@@ -95,7 +95,7 @@
       <button class="icon-btn" id="quickBtn" aria-label="Ações rápidas" title="Ações rápidas">${K.i('plus')}</button>
       <button class="icon-btn" id="themeBtn" aria-label="Alternar tema claro/escuro" title="Alternar tema">${K.i(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}</button>
       <button class="icon-btn" id="bellBtn" aria-label="Notificações (${unread} não lidas)">${K.i('bell')}${unread ? `<span class="dot">${unread > 9 ? '9+' : unread}</span>` : ''}</button>
-      <span class="env" title="Dados de exemplo — nada aqui movimenta dinheiro de verdade">Exemplo</span>
+      ${S.remote ? '' : '<span class="env" title="Dados de exemplo — nada aqui movimenta dinheiro de verdade">Exemplo</span>'}
       <button class="icon-btn" id="meBtn" aria-label="Perfil e perfil de visualização"><span class="avatar sm" style="${role !== me.role ? 'background:var(--accent);color:#15171B' : ''}">${U.initials(me.name)}</span></button>`;
     if (innerWidth <= 900) U.$('#mnav').style.display = 'inline-grid';
     U.$('#mnav').onclick = () => app.classList.add('mobile-open');
@@ -288,6 +288,7 @@
   FV.boot = async () => {
     try { if (localStorage.getItem('famerv-sb')) app.classList.add('collapsed'); } catch (e) { }
     await S.load();
+    if (S.remote) FV.remoteBanner(S.remote);
     const b = U.$('#boot'); if (b) { b.style.opacity = 0; setTimeout(() => b.remove(), 300); }
     render();
   };

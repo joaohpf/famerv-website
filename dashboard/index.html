@@ -14,6 +14,8 @@
 <div class="boot" id="boot" aria-label="Carregando"><svg viewBox="0 0 160 70" aria-hidden="true"><path d="M0 40 h48 l8 -14 l10 30 l12 -48 l10 40 l8 -8 h64" fill="none" stroke="var(--line-2)" stroke-width="3" stroke-linejoin="round"/><path class="ecg" d="M0 40 h48 l8 -14 l10 30 l12 -48 l10 40 l8 -8 h64" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
 <noscript>O painel administrativo da FAMERV precisa de JavaScript.</noscript>
 <!-- núcleo -->
+<script src="js/config.js"></script>
+<script src="js/config.local.js"></script>
 <script src="js/core/util.js"></script>
 <!-- domínio: regras de negócio (migram para o backend) -->
 <script src="js/domain/config.js"></script>
@@ -21,6 +23,8 @@
 <script src="js/domain/inventory.js"></script>
 <!-- dados demonstrativos + serviços/estado -->
 <script src="js/data/seed.js"></script>
+<script src="js/services/supabase-repo.js"></script>
+<script src="js/ui/login.js"></script>
 <script src="js/services/store.js"></script>
 <!-- interface -->
 <script src="js/ui/art.js"></script>
