@@ -69,6 +69,9 @@ Copie `website/assets/js/config.local.example.js` para `config.local.js` (mesma 
 O `config.local.js` está no `.gitignore`: cada integrante usa as chaves do próprio projeto de teste,
 e o projeto oficial da atlética tem as suas. A chave `anon` só faz o que o RLS permite.
 
+O painel usa o mesmo par de chaves: copie `dashboard/js/config.local.example.js` para `dashboard/js/config.local.js`.
+Só entra no painel quem estiver na tabela `admins` (passo 6).
+
 > Nunca coloque a **service_role key** no site ou no painel. Ela ignora o RLS e fica só nas Edge Functions.
 
 ### 5. Configurar o login

@@ -27,8 +27,8 @@ npx serve website     # http://localhost:3000
 npx serve dashboard
 ```
 
-Sem `SUPABASE_URL` em `website/assets/js/config.js`, o site roda em modo demonstração
-com `website/data/mock-data.js`.
+Sem `config.local.js` (veja `config.local.example.js` em `website/assets/js/` e `dashboard/js/`),
+o site e o painel rodam em modo demonstração.
 
 ## Banco de dados
 
@@ -39,6 +39,8 @@ Passo a passo em [`supabase/README.md`](supabase/README.md).
 - [x] Fase 1 — site e painel com dados de demonstração
 - [x] Fase 2 — schema do banco no Supabase
 - [x] Fase 3 — site lendo catálogo, eventos e conta do sócio do Supabase
-- [ ] Fase 4 — painel autenticado lendo e escrevendo no Supabase
+- [x] Fase 4a — painel com login da equipe lendo produtos, estoque, pedidos e clientes do Supabase
+- [ ] Fase 4b — painel gravando no Supabase (produtos, estoque, status dos pedidos)
+- [ ] Fase 4c — eventos com lotes, check-in e financeiro no banco
 - [ ] Fase 5 — checkout e pagamento (Mercado Pago) via Edge Functions + webhook
 - [ ] Fase 6 — deploy
