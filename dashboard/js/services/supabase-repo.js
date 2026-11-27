@@ -123,6 +123,31 @@
     type: row.type, qty: row.quantity, after: row.on_hand_after, reason: row.reason, by: row.created_by_name || 'Equipe',
   });
 
+  const toEvent = (row) => ({
+    id: row.id, name: row.title, category: row.category || 'Outros', date: ms(row.starts_at), place: row.place || '',
+    capacity: row.capacity || 0, status: row.status, description: row.description || '', url: row.url,
+    salesStart: ms(row.sales_start), salesEnd: ms(row.sales_end), organizers: ['Diretoria de Eventos'],
+    featured: row.featured, createdAt: ms(row.created_at), cover: row.id,
+  });
+
+  const toTicketType = (row) => ({ id: row.id, eventId: row.event_id, name: row.name, perBuyer: row.per_buyer });
+
+  const toLot = (row) => ({
+    id: row.id, eventId: row.event_id, typeId: row.type_id, name: row.name, price: reais(row.price_cents),
+    qty: row.quantity, sold: row.sold, reserved: row.reserved, start: ms(row.starts_at), end: ms(row.ends_at), paused: row.paused,
+  });
+
+  const toTicket = (row, orderIds) => {
+    const createdAt = ms(row.created_at);
+    const log = [];
+    if (row.used_at) log.push({ t: ms(row.used_at), text: 'Entrada validada' + (row.used_gate ? ' · ' + row.used_gate : ''), by: row.checked_by_name || 'Equipe' });
+    return {
+      id: row.id, code: row.code, eventId: row.event_id, lotId: row.lot_id, typeId: row.type_id,
+      orderId: orderIds[row.order_id], customerId: row.customer_id, holder: row.holder, price: reais(row.price_cents),
+      createdAt, used: Boolean(row.used_at), usedAt: ms(row.used_at), cancelled: row.cancelled, log,
+    };
+  };
+
   const toUser = (row, emails, meId) => ({
     id: row.user_id, name: row.name, email: emails[row.user_id] || '', role: row.role,
     status: row.active ? 'ativo' : 'inativo', last: null, me: row.user_id === meId,
@@ -131,13 +156,17 @@
   // ---------- carga completa ----------
   async function loadSnapshot(me) {
     const sb = await client();
-    const [categories, productRows, profileRows, orderRows, adminRows, movementRows] = await Promise.all([
+    const [categories, productRows, profileRows, orderRows, adminRows, movementRows, eventRows, typeRows, lotRows, ticketRows] = await Promise.all([
       query(sb.from('categories').select('id, name').order('sort'), 'categorias'),
       query(sb.from('products').select('*, cost:product_costs(cost_cents), variants:product_variants(id, color, size, sku, on_hand, reserved)').order('created_at'), 'produtos'),
       query(sb.from('profiles').select('id, name, email, phone, course, status, member_number, created_at, membership:memberships(status)').order('created_at'), 'clientes'),
       query(sb.from('orders').select('*, items:order_items(*)').order('created_at'), 'pedidos'),
       query(sb.from('admins').select('user_id, name, role, active').order('created_at'), 'equipe'),
       query(sb.from('stock_movements').select('*').order('created_at', { ascending: false }).limit(300), 'movimentações de estoque'),
+      query(sb.from('events').select('*').order('starts_at', { nullsFirst: false }), 'eventos'),
+      query(sb.from('ticket_types').select('*'), 'tipos de ingresso'),
+      query(sb.from('ticket_lots').select('*').order('starts_at', { nullsFirst: false }), 'lotes'),
+      query(sb.from('tickets').select('*').order('created_at'), 'ingressos'),
     ]);
 
     const products = productRows.map(toProduct);
@@ -159,6 +188,7 @@
       customers.push(guest);
       return toOrder(row, guest.id);
     });
+    const orderIds = Object.fromEntries(orders.map((o) => [o.uuid, o.id]));
     const transactions = orders.map(toTransaction);
     orders.forEach((o, i) => { o.txId = transactions[i].id; });
 
@@ -166,7 +196,8 @@
       version: 3, seededAt: Date.now(), source: 'supabase',
       categories, collections: [...new Set(products.map((p) => p.collection).filter(Boolean))],
       products, variants, customers, orders,
-      events: [], types: [], lots: [], coupons: [], transactions, refunds: [], tickets: [], movements, payouts: [],
+      events: eventRows.map(toEvent), types: typeRows.map(toTicketType), lots: lotRows.map(toLot), coupons: [],
+      transactions, refunds: [], tickets: ticketRows.map((row) => toTicket(row, orderIds)), movements, payouts: [],
       users: adminRows.map((row) => toUser(row, emails, me.id)),
       audit: [], notes: [], notifications: [],
       settings: { lowStock: C.STOCK.lowDefault, reserveMin: C.STOCK.reservationMinutes, orgName: C.ORG.name, pickup: 'Sede da Atlética · Bloco C, UniRV', motion: 'auto' },
