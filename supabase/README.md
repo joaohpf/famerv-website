@@ -12,6 +12,8 @@ Quem pode ver ou alterar cada linha é decidido pelas políticas de **RLS** (Row
 | `..._orders.sql` | `orders`, `order_items`, `payments` |
 | `..._content_and_membership.sql` | `events`, `board_members`, `trophies`, `partners`, `membership_plans`, `memberships` |
 | `..._sales_reports.sql` | views `sales_by_day`, `top_products`, `sales_by_category` (painel) |
+| `..._dashboard_writes.sql` | `stock_movements` + função `set_customer_status()` |
+| `..._events_tickets.sql` | `ticket_types`, `ticket_lots`, `tickets` + funções `check_in_ticket()` e `revert_check_in()` |
 
 `seed.sql` preenche o banco com os mesmos dados de demonstração do site.
 
