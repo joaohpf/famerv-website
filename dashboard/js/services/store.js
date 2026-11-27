@@ -25,7 +25,14 @@
     S.persist = false;
     S.data = await FV.remote.loadSnapshot(admin);
     S.reindex();
+    FV.enableRemoteSync();
   }
+
+  S.reload = async () => {
+    S.data = await FV.remote.loadSnapshot(S.remote);
+    S.reindex();
+    S.emit('reload');
+  };
 
   S.load = async () => {
     if (FV.remote.enabled) return loadRemote();

@@ -51,7 +51,7 @@
   FV.remoteBanner = (admin) => {
     const bar = document.createElement('div');
     bar.className = 'remote-bar';
-    bar.innerHTML = `<span>Dados reais do Supabase · somente leitura por enquanto · ${U.esc(admin.name)}</span><button class="btn" type="button">Sair</button>`;
+    bar.innerHTML = `<span>Conectado ao Supabase · ${U.esc(admin.name)}</span><button class="btn" type="button">Sair</button>`;
     bar.querySelector('button').addEventListener('click', async () => { await FV.remote.signOut(); location.reload(); });
     document.body.appendChild(bar);
   };

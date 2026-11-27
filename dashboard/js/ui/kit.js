@@ -49,7 +49,7 @@
     const close = () => { t.classList.add('out'); setTimeout(() => t.remove(), 200); };
     setTimeout(close, action ? 6000 : 3600);
   };
-  K.err = (e) => K.toast(e && e.message ? e.message : String(e), 'bad');
+  K.err = (e) => (e && e.shown) || K.toast(e && e.message ? e.message : String(e), 'bad');
 
   // ---------- pilha de camadas (Esc fecha a do topo) ----------
   const layers = [];
