@@ -65,7 +65,9 @@ Em **Project Settings → API** copie:
 - **Project URL** → `SUPABASE_URL`
 - **anon public key** → `SUPABASE_ANON_KEY`
 
-Cole em `website/assets/js/config.js`. A chave `anon` pode ficar no frontend: ela só faz o que o RLS permite.
+Copie `website/assets/js/config.local.example.js` para `config.local.js` (mesma pasta) e cole os dois valores.
+O `config.local.js` está no `.gitignore`: cada integrante usa as chaves do próprio projeto de teste,
+e o projeto oficial da atlética tem as suas. A chave `anon` só faz o que o RLS permite.
 
 > Nunca coloque a **service_role key** no site ou no painel. Ela ignora o RLS e fica só nas Edge Functions.
 
