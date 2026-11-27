@@ -81,5 +81,55 @@
     await run(sb.rpc('set_customer_status', { customer_id: customerId, new_status: status }));
   }
 
-  FV.remoteWrite = { saveProduct, setProductStatus, deleteProduct, saveCategory, deleteCategory, saveStock, setFulfillment, setCustomerStatus };
+  const eventRow = (e) => ({
+    id: e.id, title: e.name.trim(), description: e.description || null, category: e.category || null,
+    starts_at: iso(e.date), place: e.place || null, capacity: e.capacity, status: e.status, featured: Boolean(e.featured),
+    sales_start: iso(e.salesStart), sales_end: iso(e.salesEnd),
+  });
+
+  const lotRow = (l) => ({
+    id: l.id, event_id: l.eventId, type_id: l.typeId, name: l.name, price_cents: cents(l.price), quantity: l.qty,
+    starts_at: iso(l.start), ends_at: iso(l.end), paused: Boolean(l.paused),
+  });
+
+  async function saveEvent(event) {
+    const sb = await FV.remote.client();
+    await run(sb.from('events').upsert(eventRow(event)));
+  }
+
+  async function setEventStatus(id, status) {
+    const sb = await FV.remote.client();
+    await run(sb.from('events').update({ status }).eq('id', id));
+  }
+
+  async function saveTicketType(type) {
+    const sb = await FV.remote.client();
+    await run(sb.from('ticket_types').upsert({ id: type.id, event_id: type.eventId, name: type.name, per_buyer: type.perBuyer || 4 }));
+  }
+
+  async function saveLot(lot) {
+    const sb = await FV.remote.client();
+    await run(sb.from('ticket_lots').upsert(lotRow(lot)));
+  }
+
+  const CHECKIN_ERRORS = {
+    usado: 'Este ingresso já foi validado em outra portaria.',
+    cancelado: 'Ingresso cancelado.',
+    pagamento: 'O pedido deste ingresso não está pago.',
+    nao_encontrado: 'Ingresso não encontrado no banco.',
+  };
+
+  async function checkIn(ticketId, gate) {
+    const sb = await FV.remote.client();
+    const result = await run(sb.rpc('check_in_ticket', { ticket_id: ticketId, gate: gate || null }));
+    if (result !== 'ok') throw new Error(CHECKIN_ERRORS[result] || result);
+  }
+
+  async function revertCheckIn(ticketId, reason) {
+    const sb = await FV.remote.client();
+    await run(sb.rpc('revert_check_in', { ticket_id: ticketId, reason }));
+  }
+
+  FV.remoteWrite = {
+    saveEvent, setEventStatus, saveTicketType, saveLot, checkIn, revertCheckIn, saveProduct, setProductStatus, deleteProduct, saveCategory, deleteCategory, saveStock, setFulfillment, setCustomerStatus };
 })();

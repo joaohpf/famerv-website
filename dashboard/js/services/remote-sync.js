@@ -15,14 +15,8 @@
     createCustomer: 'Clientes se cadastram pelo site.',
     inviteUser: 'Por enquanto, a equipe é cadastrada pelo SQL do supabase/README.md.',
     updateUser: 'Por enquanto, a equipe é alterada pelo SQL do supabase/README.md.',
-    saveEvent: 'Eventos com lotes chegam na fase 4c.',
-    setEventStatus: 'Eventos com lotes chegam na fase 4c.',
-    saveLot: 'Eventos com lotes chegam na fase 4c.',
-    saveType: 'Eventos com lotes chegam na fase 4c.',
     saveCoupon: 'Cupons chegam junto com o checkout (fase 5).',
     toggleCoupon: 'Cupons chegam junto com o checkout (fase 5).',
-    checkin: 'Check-in chega na fase 4c.',
-    revertCheckin: 'Check-in chega na fase 4c.',
     saveSettings: 'Configurações ainda não são salvas no banco.',
   };
 
@@ -36,7 +30,7 @@
   }
 
   async function reloadAfterFailure(error) {
-    K.toast(`Não foi salvo no banco: ${error.message}. Recarregando os dados reais…`, 'bad');
+    K.toast(`Não foi salvo no banco: ${error.message.replace(/\.$/, '')}. Recarregando os dados reais…`, 'bad');
     try { await S.reload(); }
     catch (e) { K.toast('Não foi possível recarregar. Atualize a página.', 'bad'); }
   }
@@ -81,6 +75,16 @@
       const uuids = ids.map((id) => S.order(id)).filter((o) => o.ful === status).map((o) => o.uuid);
       await W.setFulfillment(uuids, status);
     });
+
+    persistAfter('saveEvent', ({ result: id }) => W.saveEvent(S.event(id)));
+    persistAfter('setEventStatus', ({ args: [id, status] }) => W.setEventStatus(id, status));
+
+    // saveType e saveLot criam o registro sem devolver o id: o novo é o último da lista.
+    persistAfter('saveType', ({ args: [type] }) => W.saveTicketType(S.type(type.id) || S.data.types[S.data.types.length - 1]));
+    persistAfter('saveLot', ({ args: [lot] }) => W.saveLot(S.lot(lot.id) || S.data.lots[S.data.lots.length - 1]));
+
+    persistAfter('checkin', ({ args: [ticketId, gate], result }) => (result.ok ? W.checkIn(ticketId, gate) : Promise.resolve()));
+    persistAfter('revertCheckin', ({ args: [ticketId, reason] }) => W.revertCheckIn(ticketId, reason));
 
     persistAfter('setCustomerStatus', ({ args: [id, status] }) => W.setCustomerStatus(id, status));
   }
