@@ -25,16 +25,19 @@ window.FV = window.FV || {};
 
   // ---------- datas (pt-BR) ----------
   const pad = (x) => String(x).padStart(2, '0');
-  U.d = (t) => { const x = new Date(t); return `${pad(x.getDate())}/${pad(x.getMonth() + 1)}/${x.getFullYear()}`; };
-  U.dShort = (t) => { const x = new Date(t); return `${pad(x.getDate())}/${pad(x.getMonth() + 1)}`; };
-  U.hm = (t) => { const x = new Date(t); return `${pad(x.getHours())}:${pad(x.getMinutes())}`; };
-  U.dt = (t) => U.d(t) + ' ' + U.hm(t);
+  // Datas ausentes (ex.: evento ainda sem data definida) aparecem como "a definir".
+  const NO_DATE = 'a definir';
+  const dated = (fn) => (t, ...rest) => (t == null ? NO_DATE : fn(t, ...rest));
+  U.d = dated((t) => { const x = new Date(t); return `${pad(x.getDate())}/${pad(x.getMonth() + 1)}/${x.getFullYear()}`; });
+  U.dShort = dated((t) => { const x = new Date(t); return `${pad(x.getDate())}/${pad(x.getMonth() + 1)}`; });
+  U.hm = dated((t) => { const x = new Date(t); return `${pad(x.getHours())}:${pad(x.getMinutes())}`; });
+  U.dt = (t) => (t == null ? NO_DATE : U.d(t) + ' ' + U.hm(t));
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   const MESF = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
   const SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   U.MES = MES; U.MESF = MESF; U.SEM = SEM;
-  U.dLong = (t) => { const x = new Date(t); return `${x.getDate()} ${MES[x.getMonth()]} ${x.getFullYear()}`; };
-  U.dMon = (t) => { const x = new Date(t); return `${x.getDate()} ${MES[x.getMonth()]}`; };
+  U.dLong = dated((t) => { const x = new Date(t); return `${x.getDate()} ${MES[x.getMonth()]} ${x.getFullYear()}`; });
+  U.dMon = dated((t) => { const x = new Date(t); return `${x.getDate()} ${MES[x.getMonth()]}`; });
   U.sod = (t) => { const x = new Date(t); x.setHours(0, 0, 0, 0); return x.getTime(); };
   U.eod = (t) => U.sod(t) + DAY - 1;
   U.addDays = (t, n) => { const x = new Date(t); x.setDate(x.getDate() + n); return x.getTime(); };
@@ -49,6 +52,7 @@ window.FV = window.FV || {};
     return U.dMon(t);
   };
   U.until = (t) => {
+    if (t == null) return 'data a definir';
     const d = Math.round((U.sod(t) - U.sod(Date.now())) / DAY);
     if (d === 0) return 'hoje';
     if (d === 1) return 'amanhã';

@@ -90,6 +90,7 @@
   S.marginOf = (p) => { const pr = S.price(p); return pr > 0 ? (pr - p.cost) / pr : null; };
   S.eventStatus = (e, now = Date.now()) => {
     if (e.status === 'rascunho' || e.status === 'cancelado') return e.status;
+    if (!e.date) return 'publicado';
     if (e.date + 6 * 3600e3 < now) return 'encerrado';
     const lots = S.data.lots.filter((l) => l.eventId === e.id);
     const cap = U.sum(lots, (l) => l.qty), sold = U.sum(lots, (l) => l.sold);
