@@ -99,6 +99,17 @@
     qty: row.quantity, unit: reais(row.unit_cents), unitCost: reais(row.unit_cost_cents) || 0,
   });
 
+  const orderHistory = (row) => {
+    const history = [{ t: ms(row.created_at), type: 'fin', text: 'Pedido criado', by: 'Sistema' }];
+    if (row.approved_at) {
+      history.push({
+        t: ms(row.approved_at), type: 'fin', by: 'Sistema',
+        text: row.is_test ? 'Pagamento simulado pelo superadministrador · teste, sem dinheiro real' : 'Pagamento aprovado',
+      });
+    }
+    return history;
+  };
+
   const toOrder = (row, customerId) => {
     const createdAt = ms(row.created_at);
     return {
@@ -106,7 +117,7 @@
       items: row.items.map(toItem),
       subtotal: reais(row.subtotal_cents), discount: reais(row.discount_cents), coupon: row.coupon_code, total: reais(row.total_cents),
       method: row.payment_method || 'pix', fin: row.payment_status, approvedAt: ms(row.approved_at), ful: row.fulfillment_status,
-      notes: [], history: [{ t: createdAt, type: 'fin', text: 'Pedido criado', by: 'Sistema' }],
+      notes: [], history: orderHistory(row), test: row.is_test,
       txId: null, refunded: reais(row.refunded_cents), hasProducts: row.items.length > 0,
     };
   };
