@@ -1,8 +1,9 @@
 /*
  * Configuração do site FAMERV.
  *
- * SUPABASE_URL e SUPABASE_ANON_KEY (Project Settings → API no Supabase)
- *   vazios    -> modo demonstração: dados de data/mock-data.js, sem login real e sem pagamento.
+ * SUPABASE_URL e SUPABASE_ANON_KEY ficam em config.local.js (fora do Git), que sobrescreve
+ * os valores abaixo. Modelo: config.local.example.js.
+ *   vazios      -> modo demonstração: dados de data/mock-data.js, sem login real e sem pagamento.
  *   preenchidos -> modo real: dados e contas vêm do Supabase.
  *
  * A chave anon é pública por natureza: o que ela pode fazer é limitado pelo RLS do banco.

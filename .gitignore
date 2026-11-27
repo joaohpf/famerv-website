@@ -8,3 +8,6 @@ supabase/.branches/
 Thumbs.db
 .vscode/
 .idea/
+
+# Chaves do Supabase de cada desenvolvedor (ver config.local.example.js)
+config.local.js
