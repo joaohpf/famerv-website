@@ -1,14 +1,16 @@
 /*
  * Configuração do site FAMERV.
  *
- * API_BASE_URL
- *   ''  -> sem backend: o site usa data/mock-data.js (modo demonstração, sem pagamento).
- *   'http://localhost:3000' ou 'https://api.seudominio.com.br' -> usa o backend (modo real).
+ * SUPABASE_URL e SUPABASE_ANON_KEY (Project Settings → API no Supabase)
+ *   vazios    -> modo demonstração: dados de data/mock-data.js, sem login real e sem pagamento.
+ *   preenchidos -> modo real: dados e contas vêm do Supabase.
  *
- * Quando o backend existir, basta preencher API_BASE_URL. Nada mais na interface precisa mudar.
+ * A chave anon é pública por natureza: o que ela pode fazer é limitado pelo RLS do banco.
+ * Nunca coloque a service_role key aqui.
  */
 window.FAMERV_CONFIG = {
-  API_BASE_URL: '',
+  SUPABASE_URL: '',
+  SUPABASE_ANON_KEY: '',
   REQUEST_TIMEOUT_MS: 10000,
   STORE_INSTAGRAM: 'https://www.instagram.com/famervstore/',
   CART_STORAGE_KEY: 'famerv-bag'

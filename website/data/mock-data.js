@@ -1,7 +1,7 @@
 /*
  * DADOS DE DEMONSTRAÇÃO (modo "mock").
- * Usados enquanto o backend não existe. O formato é exatamente o que a API deverá
- * devolver em GET /api/products e GET /api/events (veja docs/API.md).
+ * Usados quando o Supabase não está configurado em config.js. O formato é o mesmo
+ * que a fonte real (assets/js/api/supabase-source.js) devolve.
  * Preços em centavos (BRL). Nomes, preços e estoque são ILUSTRATIVOS.
  */
 window.FAMERV_MOCK = {
