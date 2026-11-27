@@ -118,6 +118,11 @@
     settleAt: order.approvedAt, payoutId: null, refunded: order.refunded,
   });
 
+  const toMovement = (row, variantKeys) => ({
+    id: 'mv-' + row.id, t: ms(row.created_at), variantId: variantKeys[row.variant_id], productId: row.product_id,
+    type: row.type, qty: row.quantity, after: row.on_hand_after, reason: row.reason, by: row.created_by_name || 'Equipe',
+  });
+
   const toUser = (row, emails, meId) => ({
     id: row.user_id, name: row.name, email: emails[row.user_id] || '', role: row.role,
     status: row.active ? 'ativo' : 'inativo', last: null, me: row.user_id === meId,
@@ -126,12 +131,13 @@
   // ---------- carga completa ----------
   async function loadSnapshot(me) {
     const sb = await client();
-    const [categories, productRows, profileRows, orderRows, adminRows] = await Promise.all([
+    const [categories, productRows, profileRows, orderRows, adminRows, movementRows] = await Promise.all([
       query(sb.from('categories').select('id, name').order('sort'), 'categorias'),
       query(sb.from('products').select('*, cost:product_costs(cost_cents), variants:product_variants(id, color, size, sku, on_hand, reserved)').order('created_at'), 'produtos'),
       query(sb.from('profiles').select('id, name, email, phone, course, status, member_number, created_at, membership:memberships(status)').order('created_at'), 'clientes'),
       query(sb.from('orders').select('*, items:order_items(*)').order('created_at'), 'pedidos'),
       query(sb.from('admins').select('user_id, name, role, active').order('created_at'), 'equipe'),
+      query(sb.from('stock_movements').select('*').order('created_at', { ascending: false }).limit(300), 'movimentações de estoque'),
     ]);
 
     const products = productRows.map(toProduct);
@@ -141,6 +147,9 @@
       const variant = toVariant(v, row.id);
       variants[variant.id] = variant;
     }
+
+    const variantKeys = Object.fromEntries(Object.values(variants).map((v) => [v.dbId, v.id]));
+    const movements = movementRows.reverse().map((row) => toMovement(row, variantKeys));
 
     const customers = profileRows.map(toCustomer);
     const emails = Object.fromEntries(customers.map((c) => [c.id, c.email]));
@@ -157,7 +166,7 @@
       version: 3, seededAt: Date.now(), source: 'supabase',
       categories, collections: [...new Set(products.map((p) => p.collection).filter(Boolean))],
       products, variants, customers, orders,
-      events: [], types: [], lots: [], coupons: [], transactions, refunds: [], tickets: [], movements: [], payouts: [],
+      events: [], types: [], lots: [], coupons: [], transactions, refunds: [], tickets: [], movements, payouts: [],
       users: adminRows.map((row) => toUser(row, emails, me.id)),
       audit: [], notes: [], notifications: [],
       settings: { lowStock: C.STOCK.lowDefault, reserveMin: C.STOCK.reservationMinutes, orgName: C.ORG.name, pickup: 'Sede da Atlética · Bloco C, UniRV', motion: 'auto' },
@@ -165,5 +174,5 @@
     };
   }
 
-  FV.remote = { enabled, currentAdmin, signIn, signOut, loadSnapshot };
+  FV.remote = { enabled, client, currentAdmin, signIn, signOut, loadSnapshot };
 })();
