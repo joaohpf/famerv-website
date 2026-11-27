@@ -40,7 +40,7 @@ Passo a passo em [`supabase/README.md`](supabase/README.md).
 - [x] Fase 2 — schema do banco no Supabase
 - [x] Fase 3 — site lendo catálogo, eventos e conta do sócio do Supabase
 - [x] Fase 4a — painel com login da equipe lendo produtos, estoque, pedidos e clientes do Supabase
-- [ ] Fase 4b — painel gravando no Supabase (produtos, estoque, status dos pedidos)
+- [x] Fase 4b — painel gravando no Supabase (produtos, categorias, estoque, entrega dos pedidos, status do cliente)
 - [ ] Fase 4c — eventos com lotes, check-in e financeiro no banco
 - [ ] Fase 5 — checkout e pagamento (Mercado Pago) via Edge Functions + webhook
 - [ ] Fase 6 — deploy
