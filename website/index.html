@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAMERV — Beyond the University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;900&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="logo" href="#historia" aria-label="FAMERV, início"><img src="img/aaa.webp" alt="">FAMERV</a>
+  <button class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <a href="#historia" data-v="historia">Home</a><a href="#loja" data-v="loja">Loja</a><a href="#socio" data-v="socio">Sócio</a><a href="#entrar" data-v="entrar" class="enter" id="navEnter">Entrar</a>
+  </nav>
+  <button class="bagbtn" id="bagBtn" aria-controls="bag">Sacola <b id="bagCount" aria-live="polite">0</b></button>
+</header>
+
+<div id="arara" aria-hidden="true"><img src="img/arara.webp" alt=""></div>
+
+<main>
+<div class="view" id="historia">
+<section class="hero" id="inicio" data-s="0" aria-roledescription="carrossel" aria-label="Campanhas FAMERV">
+  <article class="slide s1 on" aria-label="Identidade FAMERV">
+    <div class="lead in">
+      <span class="script">Medicina</span>
+      <h1 class="hd" style="font-size:clamp(46px,6vw,92px)">Beyond the University</h1>
+      <p>Atlética, torcida, bateria e store da Faculdade de Medicina da UniRV, Rio Verde, Goiás. Um só bando, azul e amarelo.</p>
+    </div>
+    <div class="giant hd" aria-hidden="true"><span>FA</span><span class="o">ME</span><span>RV</span></div>
+  </article>
+  <article class="slide s2" aria-label="Torcida Canindé">
+    <div class="stripes in"></div>
+    <h2 class="t hd"><span>A arquibancada</span><span>tem dono</span></h2>
+    <img class="bd in" src="img/caninde.webp" alt="Escudo da Torcida Canindé, Medicina FAMERV">
+  </article>
+  <article class="slide s3" aria-label="Bateria Cianose">
+    <div class="ring"></div>
+    <p class="w w1 hd in">Azul que</p>
+    <img class="bd in" src="img/cianose.webp" alt="Escudo da Bateria Cianose, Medicina FAMERV">
+    <p class="w w2 hd in">pulsa</p>
+  </article>
+  <article class="slide s4" aria-label="FAMERV Store">
+    <img class="bd in" src="img/store.webp" alt="Logo Medicina FAMERV Store">
+    <h2 class="t hd in">Vista o que<br><em>você vive</em></h2>
+    <a class="cta btn in" href="#colecao" style="border-color:var(--noite)">Ver a coleção →</a>
+  </article>
+  <div class="hctl" role="tablist" aria-label="Escolher campanha">
+    <button role="tab" class="on" aria-selected="true"><i></i><span>Identidade</span></button>
+    <button role="tab" aria-selected="false"><i></i><span>Torcida Canindé</span></button>
+    <button role="tab" aria-selected="false"><i></i><span>Bateria Cianose</span></button>
+    <button role="tab" aria-selected="false"><i></i><span>FAMERV Store</span></button>
+  </div>
+</section>
+
+<section class="board" id="diretoria" aria-labelledby="bdTitle">
+  <div class="bhead wrap"><p class="kick">Quem toca a atlética</p><h2 class="hd" id="bdTitle">Diretoria</h2></div>
+  <div class="bview" id="bview" tabindex="0" aria-label="Membros da diretoria, passando em carrossel"><div class="btrack" id="btrack"></div></div>
+  <p class="note wrap" id="bdNote"></p>
+</section>
+
+<section class="mani band" id="atletica">
+  <div class="wrap grid">
+    <div>
+      <p class="kick">Mais que uma atlética</p>
+      <p class="words" id="words">Jaleco de dia, camisa azul e amarela à noite. A FAMERV é o lugar onde a medicina vira time, a torcida vira família e a bateria marca o ritmo de cada conquista.</p>
+      <dl class="facts rv">
+        <div><dt>Casa</dt><dd>Faculdade de Medicina da Universidade de Rio Verde (UniRV), Rio Verde – GO</dd></div>
+        <div><dt>Símbolo</dt><dd>A arara-canindé, azul e amarela, presente nos escudos da torcida, da bateria e da store</dd></div>
+        <div><dt>Família</dt><dd>Atlética FAMERV, Torcida Canindé, Bateria Cianose e FAMERV Store</dd></div>
+        <div><dt>História</dt><dd>Fundação, títulos e marcos entram aqui a partir dos dados oficiais da atlética.</dd></div>
+      </dl>
+    </div>
+    <div class="collage" aria-label="Colagem de fotos da comunidade">
+      <figure class="ph c1" data-speed="-.08"><figcaption>Foto oficial · substituir<small>Jogos universitários</small></figcaption></figure>
+      <figure class="ph y c2" data-speed=".12"><figcaption>Foto oficial · substituir<small>Calourada</small></figcaption></figure>
+      <figure class="ph n c3" data-speed="-.02"><figcaption>Foto oficial · substituir<small>Time e comissão</small></figcaption></figure>
+      <figure class="ph c4" data-speed=".18"><figcaption>Foto oficial · substituir<small>Pódio</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="tro band" id="trofeus" aria-labelledby="troTitle">
+  <div class="wrap">
+    <div class="trohead">
+      <div><p class="kick">Conquistas</p><h2 class="hd" id="troTitle">Sala de<br><span>troféus</span></h2></div>
+      <p>Cada taça aqui foi levantada com a arquibancada cheia e a bateria tocando. Este é o lugar das conquistas oficiais da FAMERV.</p>
+    </div>
+    <div class="shelf" id="shelf"></div>
+    <p class="note" id="troNote"></p>
+  </div>
+</section>
+
+<section class="cani band" id="caninde">
+  <div class="bleach"></div>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="hd">Canindé</h2>
+      <div>
+        <p class="kick">Torcida oficial · Medicina FAMERV</p>
+        <p>Batizada com o nome da arara que estampa o escudo. Bandeira no alto, apito no peito e sinalizador azul: a Canindé é o barulho que vem da arquibancada.</p>
+        <p style="margin-top:18px"><a class="btn solid" href="https://www.instagram.com/torcidacaninde/" target="_blank" rel="noopener">@torcidacaninde →</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="flagwrap"><canvas id="flag" aria-label="Bandeira da Torcida Canindé tremulando" role="img"></canvas></div>
+  <div class="marq" aria-hidden="true"><div>VAI CANINDÉ <span>VAI CANINDÉ</span> MEDICINA <span>FAMERV</span> VAI CANINDÉ <span>VAI CANINDÉ</span> MEDICINA <span>FAMERV</span> </div></div>
+  <div class="wrap crowd">
+    <figure class="ph"><figcaption>Foto oficial · substituir<small>Arquibancada lotada</small></figcaption></figure>
+    <figure class="ph y"><figcaption>Foto oficial · substituir<small>Bandeirão</small></figcaption></figure>
+    <figure class="ph n"><figcaption>Foto oficial · substituir<small>Sinalizador azul</small></figcaption></figure>
+  </div>
+</section>
+
+<section class="cia band" id="cianose">
+  <div class="beatword" aria-hidden="true">BUM</div>
+  <div class="wrap grid">
+    <div>
+      <p class="kick">Bateria oficial · Medicina FAMERV</p>
+      <h2 class="hd">Bateria<span>Cianose</span></h2>
+      <div class="beatbd"><img id="beatImg" src="img/cianose.webp" alt="Escudo da Bateria Cianose"></div>
+      <p>Na medicina, cianose é o azul que aparece quando falta ar. Na arquibancada, é o azul que tira o fôlego de quem está do outro lado.</p>
+      <p style="margin-top:18px"><a class="btn" href="https://www.instagram.com/bateriacianose/" target="_blank" rel="noopener">@bateriacianose →</a></p>
+    </div>
+    <div>
+      <div class="seq" id="seq" aria-label="Sequenciador de ritmo: toque nas casas para montar a batida"></div>
+      <div class="seqctl">
+        <button class="btn solid" id="soundBtn" aria-pressed="false">Ativar som</button>
+        <label>Andamento <input type="range" id="bpm" min="80" max="150" value="112"><span id="bpmV">112</span></label>
+      </div>
+      <p class="note" style="margin-top:12px">Batida sintetizada no navegador, só de demonstração. O som só toca depois que você ativa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="agenda band" id="agenda">
+  <div class="wrap">
+    <p class="kick">Eventos e competições</p>
+    <h2 class="hd">Agenda</h2>
+    <div class="tabs" role="group" aria-label="Período"><button class="chip" aria-pressed="true" data-t="prox">Próximos</button><button class="chip" aria-pressed="false" data-t="real">Realizados</button></div>
+    <div id="evs"></div>
+    <p class="note" style="margin-top:18px">Estrutura de agenda pronta: datas, locais e links entram assim que a atlética divulgar. Nada aqui é data oficial.</p>
+  </div>
+</section>
+
+<section class="comm band" id="comunidade">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+    <h2 class="hd">The<br><span>Community</span></h2>
+    <div class="gctl"><button id="gPrev" aria-label="Anterior">←</button><button id="gNext" aria-label="Próxima">→</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Galeria da comunidade, arraste para os lados"></div>
+</section>
+</div>
+
+<div class="view" id="loja" hidden>
+<section class="hero lhero" id="streets" data-s="0" aria-roledescription="carrossel" aria-label="Campanhas da FAMERV Store">
+  <article class="slide l1 on" aria-label="Da arquibancada pra rua">
+    <div class="txt">
+      <p class="kick in">From the crowd to the streets</p>
+      <h1 class="hd"><span>Da</span><span>arquibancada</span><em>pra rua</em></h1>
+      <p class="in">Vestir FAMERV não é uniforme de evento. É dizer de onde você vem, todo dia.</p>
+    </div>
+    <figure class="ph pic in"><figcaption>Foto lifestyle oficial · substituir<small>Estudantes com a camiseta da coleção</small></figcaption></figure>
+  </article>
+  <article class="slide l2" aria-label="Camiseta em destaque">
+    <p class="bgword hd in" aria-hidden="true">ARARA</p>
+    <div class="txt">
+      <p class="kick in">Peça da coleção</p>
+      <h2 class="hd in" id="l2Name">Camiseta<br>Arara Voo</h2>
+      <p class="in"><b id="l2Price"></b> <span class="note">preço demonstrativo</span></p>
+      <a class="btn solid in" href="#colecao">Ver em 3D →</a>
+    </div>
+    <div class="cut in" id="cutTee"><div class="tag">MED · FAMERV<br>Rio Verde – GO<br>Peça demonstrativa</div></div>
+  </article>
+  <article class="slide l3" aria-label="Quem veste, representa">
+    <p class="q hd"><span>Quem</span><span>veste,</span><em>representa.</em></p>
+    <i class="bar in" aria-hidden="true"></i>
+  </article>
+  <article class="slide l4" aria-label="Toda a loja">
+    <figure class="ph n pic in"><figcaption>Foto lifestyle oficial · substituir<small>Campus UniRV</small></figcaption></figure>
+    <div class="txt">
+      <p class="kick in">FAMERV Store</p>
+      <h2 class="hd in">Camisetas, moletons,<br>ingressos e mais</h2>
+      <a class="btn in" href="#produtos" style="border-color:var(--noite)">Ver todos os produtos →</a>
+    </div>
+  </article>
+  <div class="hctl" role="tablist" aria-label="Escolher campanha da loja">
+    <button role="tab" class="on" aria-selected="true"><i></i><span>Da arquibancada pra rua</span></button>
+    <button role="tab" aria-selected="false"><i></i><span>Peça em destaque</span></button>
+    <button role="tab" aria-selected="false"><i></i><span>Quem veste, representa</span></button>
+    <button role="tab" aria-selected="false"><i></i><span>Toda a loja</span></button>
+  </div>
+</section>
+
+<section class="feat" id="colecao" aria-label="Coleção em destaque">
+  <div class="fpin">
+    <div class="fbg" aria-hidden="true">ARARA</div>
+    <div class="stage" id="stage"><div class="tee3d" id="tee3d"><div class="face front" id="teeF"></div><div class="face back" id="teeB"></div></div></div>
+    <div class="finfo fi1" data-r="0,.3"><p class="kick">Coleção em destaque</p><h3>Camiseta<br>Arara Voo</h3><p>A arara-canindé abre as asas no peito. Peça demonstrativa: modelo, cores e preço ilustrativos.</p></div>
+    <div class="finfo fi2" data-r=".26,.52"><h3>Costas<br>numeradas</h3><p>FAMERV em letra de uniforme e o número da turma.</p></div>
+    <div class="finfo fi3" data-r=".5,.74"><h3>Detalhe<br>da estampa</h3><p>Traço grosso, contorno marinho, amarelo ouro. A arara chega perto.</p></div>
+    <div class="finfo fi4" data-r=".72,1.01"><h3>Escolha<br>a sua</h3><div class="swatch" id="fSw"></div><p><b id="fPrice"></b> <span class="note">preço demonstrativo</span></p><p style="margin-top:12px"><button class="btn solid" id="fAdd">Ver na loja</button></p></div>
+    <div class="side a" id="sideA"></div><div class="side b" id="sideB"></div>
+    <div class="fbar"><i id="fbar"></i></div>
+  </div>
+</section>
+
+<section class="store band" id="produtos">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="hd"><small>Medicina</small>FAMERV Store</h2>
+      <p class="demo">Catálogo demonstrativo: peças, preços e estoque são ilustrativos. Produtos e valores oficiais em <a href="https://www.instagram.com/famervstore/" target="_blank" rel="noopener">@famervstore</a>.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar produtos">
+      <div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <select id="sort" aria-label="Ordenar"><option value="dest">Destaques</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option></select>
+    </div>
+    <div class="grid-p" id="grid"></div>
+  </div>
+</section>
+</div>
+<div class="view" id="socio" hidden>
+<section class="sohero" aria-labelledby="soTitle">
+  <div class="sotxt">
+    <p class="kick">Clube de sócios</p>
+    <h1 class="hd" id="soTitle">Sócio<br><em>FAMERV</em></h1>
+    <p>Assine um plano, receba a carteirinha digital e ganhe desconto nas lojas parceiras da atlética e na FAMERV Store. Sua mensalidade fortalece o bando.</p>
+    <div class="socta"><a class="btn solid" href="#planos">Ver planos</a><a class="btn" href="#entrar" id="soMine">Já sou sócio</a></div>
+  </div>
+  <div class="sostack" aria-hidden="true">
+    <div class="scard back"><p class="hd">Vai<br>Canindé</p><img src="img/caninde.webp" alt=""></div>
+    <div class="scard front">
+      <div class="mtop"><img src="img/aaa.webp" alt=""><span>Sócio<br><b>FAMERV</b></span></div>
+      <img class="marara" src="img/arara.webp" alt="">
+      <span class="stamp">Ativo</span>
+      <p class="mname">Seu nome aqui</p>
+      <div class="mrow"><span>Plano <b>Anual</b></span><span>Medicina · UniRV</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sosteps band" aria-label="Como funciona">
+  <div class="wrap stepsg">
+    <div class="rv"><h3 class="hd">Escolha</h3><p>Mensal, semestral ou anual. Quanto mais longo o plano, menor o valor por mês e maior o desconto na Store.</p></div>
+    <div class="rv"><h3 class="hd">Assine</h3><p>Pagamento recorrente no cartão ou Pix. A renovação é automática e você cancela quando quiser pela sua conta.</p></div>
+    <div class="rv"><h3 class="hd">Aproveite</h3><p>Mostre a carteirinha digital no celular nos parceiros e use seu desconto de sócio na FAMERV Store.</p></div>
+  </div>
+</section>
+
+<section class="soplans band" id="planos" aria-labelledby="plTitle">
+  <div class="wrap">
+    <div class="sohead"><h2 class="hd" id="plTitle">Planos</h2><p class="note">Valores e benefícios demonstrativos. A atlética define os planos oficiais.</p></div>
+    <div class="plans" id="plans"></div>
+  </div>
+</section>
+
+<section class="sopart band" id="parceiros" aria-labelledby="paTitle">
+  <div class="wrap">
+    <div class="sohead"><h2 class="hd" id="paTitle">Parceiros</h2><p>Descontos para quem mostra a carteirinha de sócio ativa.</p></div>
+    <div class="pcats" id="pcats" role="group" aria-label="Filtrar parceiros"></div>
+    <div class="partners" id="partners"></div>
+    <p class="note" id="paNote"></p>
+  </div>
+</section>
+
+<section class="sofaq band" aria-labelledby="faqTitle">
+  <div class="wrap faqg">
+    <h2 class="hd" id="faqTitle">Dúvidas</h2>
+    <div class="faq">
+      <details><summary>Quem pode ser sócio?</summary><p>Qualquer pessoa com conta no site. Os benefícios e regras específicas para alunos e ex-alunos são definidos pela atlética.</p></details>
+      <details><summary>Como uso o desconto nos parceiros?</summary><p>Abra a carteirinha digital em Entrar, no celular, e mostre no caixa do parceiro. O desconto vale só com o status "Ativo".</p></details>
+      <details><summary>Como funciona a cobrança?</summary><p>A cobrança é automática a cada ciclo do plano (mês, semestre ou ano), pelo meio de pagamento que você escolher ao assinar.</p></details>
+      <details><summary>Posso cancelar?</summary><p>Sim, quando quiser, pela sua conta. Os benefícios continuam até o fim do período já pago.</p></details>
+      <details><summary>O desconto na FAMERV Store é automático?</summary><p>Sim. Com o pagamento online ativo, o desconto de sócio entra no total da sacola quando você está logado com a assinatura ativa.</p></details>
+    </div>
+  </div>
+</section>
+</div>
+
+<dialog id="subDlg" aria-labelledby="subTitle"></dialog>
+<div class="view" id="entrar" hidden>
+<section class="auth" aria-labelledby="authTitle">
+  <div class="auth-art">
+    <div class="auth-bg hd" aria-hidden="true">FAMERV FAMERV FAMERV</div>
+    <div class="auth-copy">
+      <p class="kick">Área do sócio</p>
+      <h1 class="hd" id="authTitle">Entra pro<br><em>bando</em></h1>
+      <p>Sua carteirinha FAMERV, seus pedidos da Store e os ingressos dos eventos num lugar só.</p>
+    </div>
+    <div class="mstage" id="mstage">
+      <div class="mcard" id="mcard" tabindex="0" role="img" aria-label="Prévia da carteirinha de sócio">
+        <div class="mface mfront">
+          <div class="mtop"><img src="img/aaa.webp" alt=""><span>Sócio<br><b>FAMERV</b></span></div>
+          <img class="marara" src="img/arara.webp" alt="">
+          <span class="stamp off" id="mStat">Não sócio</span>
+          <p class="mname" id="mName">Seu nome aqui</p>
+          <div class="mrow"><span>Nº <b id="mNum">0000</b></span><span id="mPlan">Medicina · UniRV</span><span>Desde <b id="mSince"></b></span></div>
+        </div>
+        <div class="mface mback">
+          <p class="hd">Vai<br>Canindé</p>
+          <div class="mbadges"><img src="img/caninde.webp" alt=""><img src="img/cianose.webp" alt=""><img src="img/store.webp" alt=""></div>
+          <small>Carteirinha digital · uso pessoal</small>
+        </div>
+      </div>
+      <p class="note mhint">Passe o mouse ou toque na carteirinha para virar</p>
+    </div>
+  </div>
+
+  <div class="auth-box">
+    <div id="authForms">
+      <p class="authnote" id="authNote" hidden></p>
+      <div class="atabs" role="tablist" aria-label="Acesso">
+        <button role="tab" id="tabIn" aria-selected="true" aria-controls="fIn">Entrar</button>
+        <button role="tab" id="tabUp" aria-selected="false" aria-controls="fUp">Criar conta</button>
+      </div>
+      <form id="fIn" class="aform" novalidate>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label>Senha<span class="pw"><input name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128"><button type="button" class="eye" aria-label="Mostrar senha">Mostrar</button></span></label>
+        <button type="button" class="link" id="forgot">Esqueci minha senha</button>
+        <p class="aerr" role="alert"></p>
+        <button class="btn solid wide" type="submit">Entrar</button>
+      </form>
+      <form id="fUp" class="aform" novalidate hidden>
+        <label>Nome completo<input name="name" autocomplete="name" required minlength="3" maxlength="120"></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+        <label>Senha<span class="pw"><input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"><button type="button" class="eye" aria-label="Mostrar senha">Mostrar</button></span></label>
+        <label>Confirmar senha<input name="password2" type="password" autocomplete="new-password" required maxlength="128"></label>
+        <p class="hint">Mínimo de 8 caracteres, com letras e números.</p>
+        <p class="aerr" role="alert"></p>
+        <button class="btn solid wide" type="submit">Criar minha conta</button>
+      </form>
+      <p class="note" id="authDemo"></p>
+    </div>
+    <div id="account" hidden>
+      <p class="kick">Minha conta</p>
+      <h2 class="hd" id="accName"></h2>
+      <p id="accEmail"></p>
+      <div class="accmem" id="accMem"></div>
+      <div class="accgrid">
+        <a href="#produtos"><b>Loja</b><span>Ver produtos e montar a sacola</span></a>
+        <a href="#parceiros"><b>Parceiros</b><span>Onde usar seu desconto de sócio</span></a>
+      </div>
+      <h3 class="acch">Meus pedidos</h3>
+      <p class="accempty" id="accOrders">Seus pedidos aparecem aqui quando o pagamento online estiver ativo.</p>
+      <button class="btn" id="logout">Sair da conta</button>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="kick">Acompanhe o bando</p>
+    <p class="mono" aria-hidden="true">FAMERV</p>
+    <div class="cols">
+      <a href="https://www.instagram.com/aaafamerv/" target="_blank" rel="noopener"><img src="img/aaa.webp" alt=""><b>Atlética</b>@aaafamerv</a>
+      <a href="https://www.instagram.com/famervstore/" target="_blank" rel="noopener"><img src="img/store.webp" alt=""><b>Store</b>@famervstore</a>
+      <a href="https://www.instagram.com/bateriacianose/" target="_blank" rel="noopener"><img src="img/cianose.webp" alt=""><b>Cianose</b>@bateriacianose</a>
+      <a href="https://www.instagram.com/torcidacaninde/" target="_blank" rel="noopener"><img src="img/caninde.webp" alt=""><b>Canindé</b>@torcidacaninde</a>
+    </div>
+    <div class="legal"><span>Contato oficial: pelos perfis acima. E-mail e telefone entram quando informados pela atlética.</span><span>Protótipo de site · Medicina FAMERV · Rio Verde – GO</span></div>
+  </div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<aside class="bag" id="bag" aria-label="Sacola" aria-hidden="true">
+  <header><h2 class="hd">Sacola</h2><button class="x" id="bagX" aria-label="Fechar sacola">×</button></header>
+  <div class="items" id="items"></div>
+  <footer id="bagFoot"></footer>
+</aside>
+
+<dialog id="pd" aria-label="Detalhes do produto"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="data/mock-data.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
